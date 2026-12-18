@@ -1,4 +1,4 @@
-name: Generate snake
+name: Summon Cthulhu
 
 on:
   schedule:
@@ -11,17 +11,16 @@ permissions:
   contents: write
 
 jobs:
-  generate:
+  summon:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Generate snake SVGs
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?color_snake=#00B4F7
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#00B4F7
+      - uses: actions/checkout@v4
+
+      - name: Draw the ritual
+        run: python3 scripts/cthulhu.py --user "${{ github.repository_owner }}" --out dist/cthulhu.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
