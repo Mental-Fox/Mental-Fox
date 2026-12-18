@@ -1,0 +1,40 @@
+name: Live previews
+
+on:
+  schedule:
+    - cron: "30 3 * * *"     # раз в сутки
+  workflow_dispatch:          # кнопка ручного запуска во вкладке Actions
+  push:
+    branches: [main]
+    paths: ["tools/live_preview.py", ".github/workflows/previews.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright + Pillow
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Record the sites
+        run: python tools/live_preview.py --out dist
+
+      # Отдельная ветка, чтобы не затирать cthulhu.svg в ветке output
+      - name: Push to previews branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: previews
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
