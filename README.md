@@ -45,7 +45,8 @@ me.say_hi()
 <!-- ───────────── Penumbra ───────────── -->
 <h3 align="center">🌗 Penumbra Orrery <sub><i>· Полутень</i></sub></h3>
 <p align="center">
-  <a href="https://in-space.netlify.app">
+  <!-- TODO: адрес Penumbra -->
+  <a href="https://REPLACE-ME">
     <img width="88%" alt="Penumbra Orrery live preview" src="https://raw.githubusercontent.com/Mental-Fox/Mental-Fox/previews/penumbra.webp" />
   </a>
 </p>
@@ -53,7 +54,7 @@ me.say_hi()
   The Solar System as it is <b>today</b>: every body in its real position, spinning on its true tilted axis.<br>
   Fly around the planets, look inside them, find the next eclipse,<br>
   then zoom out through the Milky Way and Laniakea to the edge of the observable Universe.<br>
-  <sub>A continuation of my 2021 graduation project.</sub>
+  <sub>A continuation of my <a href="https://in-space.netlify.app">2021 graduation project</a>.</sub>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" />
@@ -62,7 +63,7 @@ me.say_hi()
   <img src="https://img.shields.io/badge/status-actively_developed-35a872?style=flat-square" />
 </p>
 <p align="center">
-  <a href="https://in-space.netlify.app">
+  <a href="https://REPLACE-ME">
     <img src="https://img.shields.io/badge/▶_Enter_the_system-F0F0EC?style=for-the-badge" />
   </a>
 </p>
