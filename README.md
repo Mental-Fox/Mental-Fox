@@ -99,11 +99,7 @@ me.say_hi()
   <img width="100%" alt="Cthulhu rises from R'lyeh and devours the contribution graph" src="https://raw.githubusercontent.com/Mental-Fox/Mental-Fox/output/cthulhu.svg" />
 </p>
 
-<details>
-  <summary align="center">🎲 <b>Click for a random fact</b></summary>
-  <br>
-  <p align="center">My graduation project was a three.js site with planets you could fly around. 🪐</p>
-</details>
+
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00B4F7,50:203A43,100:0F2027&height=120&section=footer" />
