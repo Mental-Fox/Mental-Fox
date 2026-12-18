@@ -24,16 +24,17 @@ from playwright.sync_api import sync_playwright
 
 # ---------------------------------------------------------------------------
 # Sites and what to do on them. Actions run in order while recording:
-#   ("wait", ms) · ("click_text", "text") · ("click_xy", x, y) · ("scroll", px)
+#   ("wait", ms) · ("click_text", "text" or ["variant 1", "variant 2"])
+#   ("click_xy", x, y) · ("scroll", px)
 # ---------------------------------------------------------------------------
 SITES = [
     {
         "name": "penumbra",
-        "url": "https://in-space.netlify.app",
+        "url": "https://REPLACE-ME",               # TODO: адрес Penumbra (poluten.kz?)
         "settle": 2500,                       # ms to let the page load before recording counts
         "actions": [
             ("wait", 3000),
-            ("click_text", "ENTER THE SYSTEM"),
+            ("click_text", ["Enter the system", "Войти в систему"]),
             ("wait", 6500),
         ],
     },
@@ -56,6 +57,34 @@ QUALITY = 70             # WebP quality; keep the file well under 5 MB for GitHu
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def click_text(page, texts):
+    """Click the first visible element whose text matches any of the variants."""
+    if isinstance(texts, str):
+        texts = [texts]
+    for t in texts:
+        for loc in (page.get_by_role("button", name=t), page.get_by_role("link", name=t),
+                    page.get_by_text(t, exact=False)):
+            try:
+                loc.first.wait_for(state="visible", timeout=4000)
+                loc.first.click(timeout=4000)
+                return
+            except Exception:
+                continue
+    raise RuntimeError(f"nothing to click with text {texts}")
+
+
+def ffmpeg_exe():
+    """System ffmpeg, or the one bundled with the imageio-ffmpeg package."""
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        raise SystemExit("ffmpeg not found: apt install ffmpeg or pip install imageio-ffmpeg")
 
 
 def record(site, workdir):
@@ -83,7 +112,7 @@ def record(site, workdir):
                 if kind == "wait":
                     page.wait_for_timeout(action[1])
                 elif kind == "click_text":
-                    page.get_by_text(action[1], exact=False).first.click(timeout=5000)
+                    click_text(page, action[1])
                 elif kind == "click_xy":
                     page.mouse.click(action[1], action[2])
                 elif kind == "scroll":
@@ -100,7 +129,7 @@ def record(site, workdir):
 def extract_frames(video, skip, workdir):
     pattern = os.path.join(workdir, "f_%04d.png")
     subprocess.run(
-        ["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{skip:.2f}", "-i", video,
+        [ffmpeg_exe(), "-loglevel", "error", "-y", "-ss", f"{skip:.2f}", "-i", video,
          "-vf", f"fps={FPS},scale={OUT_WIDTH}:-1:flags=lanczos", pattern],
         check=True,
     )
@@ -176,7 +205,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
-    failed = []
+    failed, built = [], 0
     for site in SITES:
         if a.only and site["name"] != a.only:
             continue
@@ -187,9 +216,12 @@ def main():
             continue
         try:
             build(site, a.out)
+            built += 1
         except Exception as e:
             print(f"  [{site['name']}] FAILED: {e}")
             failed.append(site["name"])
+    if not built and not failed:
+        print("Nothing to record: fill in the URLs in SITES")
     if failed:
         raise SystemExit(f"Failed: {', '.join(failed)}")
 
