@@ -45,8 +45,7 @@ me.say_hi()
 <!-- ───────────── Penumbra ───────────── -->
 <h3 align="center">🌗 Penumbra Orrery <sub><i>· Полутень</i></sub></h3>
 <p align="center">
-  <!-- TODO: адрес Penumbra -->
-  <a href="https://REPLACE-ME">
+  <a href="https://poluten.netlify.app">
     <img width="88%" alt="Penumbra Orrery live preview" src="https://raw.githubusercontent.com/Mental-Fox/Mental-Fox/previews/penumbra.webp" />
   </a>
 </p>
@@ -63,7 +62,7 @@ me.say_hi()
   <img src="https://img.shields.io/badge/status-actively_developed-35a872?style=flat-square" />
 </p>
 <p align="center">
-  <a href="https://REPLACE-ME">
+  <a href="https://poluten.netlify.app">
     <img src="https://img.shields.io/badge/▶_Enter_the_system-F0F0EC?style=for-the-badge" />
   </a>
 </p>
@@ -73,8 +72,7 @@ me.say_hi()
 <!-- ───────────── Miskatonic ───────────── -->
 <h3 align="center">🐙 Miskatonic Archive <sub><i>· Архив Мискатоника</i></sub></h3>
 <p align="center">
-  <!-- TODO: адрес сайта -->
-  <a href="https://REPLACE-ME.netlify.app">
+  <a href="https://rlyeh-archive.netlify.app">
     <img width="88%" alt="Miskatonic Archive live preview" src="https://raw.githubusercontent.com/Mental-Fox/Mental-Fox/previews/miskatonic.webp" />
   </a>
 </p>
@@ -91,7 +89,7 @@ me.say_hi()
   <img src="https://img.shields.io/badge/lang-RU_%7C_EN-203A43?style=flat-square" />
 </p>
 <p align="center">
-  <a href="https://REPLACE-ME.netlify.app">
+  <a href="https://rlyeh-archive.netlify.app">
     <img src="https://img.shields.io/badge/📖_Open_the_tome-2E8B57?style=for-the-badge" />
   </a>
   <br>
