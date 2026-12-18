@@ -24,27 +24,27 @@ from playwright.sync_api import sync_playwright
 
 # ---------------------------------------------------------------------------
 # Sites and what to do on them. Actions run in order while recording:
-#   ("wait", ms) · ("click_text", "text" or ["variant 1", "variant 2"])
+#   ("wait", ms) · ("click_text", "text" or ["variant 1", ...], optional (x, y) fallback)
 #   ("click_xy", x, y) · ("scroll", px)
 # ---------------------------------------------------------------------------
 SITES = [
     {
         "name": "penumbra",
-        "url": "https://REPLACE-ME",               # TODO: адрес Penumbra (poluten.kz?)
+        "url": "https://poluten.netlify.app",
         "settle": 2500,                       # ms to let the page load before recording counts
         "actions": [
             ("wait", 3000),
-            ("click_text", ["Enter the system", "Войти в систему"]),
-            ("wait", 6500),
+            ("click_text", ["Войти в систему", "Enter the system"]),
+            ("wait", 7000),
         ],
     },
     {
         "name": "miskatonic",
-        "url": "https://REPLACE-ME.netlify.app",  # TODO: адрес «Архива Мискатоника»
+        "url": "https://rlyeh-archive.netlify.app",
         "settle": 2000,
         "actions": [
             ("wait", 2500),
-            ("click_xy", 640, 380),           # tap the book to open it
+            ("click_text", ["Энциклопедия мифов Ктулху", "Бестиарий"], (640, 380)),  # open the book
             ("wait", 6000),
         ],
     },
@@ -112,7 +112,12 @@ def record(site, workdir):
                 if kind == "wait":
                     page.wait_for_timeout(action[1])
                 elif kind == "click_text":
-                    click_text(page, action[1])
+                    try:
+                        click_text(page, action[1])
+                    except Exception:
+                        if len(action) < 3:
+                            raise
+                        page.mouse.click(*action[2])   # fallback: click at a point
                 elif kind == "click_xy":
                     page.mouse.click(action[1], action[2])
                 elif kind == "scroll":
