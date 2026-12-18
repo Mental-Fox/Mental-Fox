@@ -40,38 +40,62 @@ me.say_hi()
 ---
 
 <h2 align="center">🚀 Projects I keep building</h2>
+<p align="center"><sub>🔴 Previews are recorded from the live sites every day. Click one to open it.</sub></p>
 
-<table align="center">
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <h3>🧪 <a href="https://github.com/Mental-Fox/poluten">poluten</a></h3>
-      <!-- TODO: одна строка о проекте -->
-      <p>Short description of the project goes here.</p>
-      <p>
-        <img src="https://img.shields.io/github/last-commit/Mental-Fox/poluten?style=flat-square&color=00B4F7&label=last%20commit" />
-        <img src="https://img.shields.io/github/languages/top/Mental-Fox/poluten?style=flat-square&color=203A43" />
-        <img src="https://img.shields.io/github/stars/Mental-Fox/poluten?style=flat-square&color=f5c518" />
-      </p>
-      <a href="https://github.com/Mental-Fox/poluten">
-        <img src="https://img.shields.io/badge/Open_repo-→-00B4F7?style=for-the-badge&logo=github" />
-      </a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <h3>🐙 <a href="https://github.com/Mental-Fox/Miskatonic-Archive-guidebook">Miskatonic Archive</a></h3>
-      <p>An offline bestiary of the Cthulhu Mythos, styled as a naturalist's field notebook. A d20 text quest is on the way.</p>
-      <p>
-        <img src="https://img.shields.io/github/last-commit/Mental-Fox/Miskatonic-Archive-guidebook?style=flat-square&color=00B4F7&label=last%20commit" />
-        <img src="https://img.shields.io/github/languages/top/Mental-Fox/Miskatonic-Archive-guidebook?style=flat-square&color=203A43" />
-        <img src="https://img.shields.io/github/stars/Mental-Fox/Miskatonic-Archive-guidebook?style=flat-square&color=f5c518" />
-      </p>
-      <a href="https://github.com/Mental-Fox/Miskatonic-Archive-guidebook">
-        <img src="https://img.shields.io/badge/Enter_the_archive-→-2E8B57?style=for-the-badge&logo=github" />
-      </a>
-      <br>
-      <sub><i>Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.</i></sub>
-    </td>
-  </tr>
-</table>
+<!-- ───────────── Penumbra ───────────── -->
+<h3 align="center">🌗 Penumbra Orrery <sub><i>· Полутень</i></sub></h3>
+<p align="center">
+  <a href="https://in-space.netlify.app">
+    <img width="88%" alt="Penumbra Orrery live preview" src="https://raw.githubusercontent.com/Mental-Fox/Mental-Fox/previews/penumbra.webp" />
+  </a>
+</p>
+<p align="center">
+  The Solar System as it is <b>today</b>: every body in its real position, spinning on its true tilted axis.<br>
+  Fly around the planets, look inside them, find the next eclipse,<br>
+  then zoom out through the Milky Way and Laniakea to the edge of the observable Universe.<br>
+  <sub>A continuation of my 2021 graduation project.</sub>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/WebGL-990000?style=flat-square&logo=webgl&logoColor=white" />
+  <img src="https://img.shields.io/badge/status-actively_developed-35a872?style=flat-square" />
+</p>
+<p align="center">
+  <a href="https://in-space.netlify.app">
+    <img src="https://img.shields.io/badge/▶_Enter_the_system-F0F0EC?style=for-the-badge" />
+  </a>
+</p>
+
+<br>
+
+<!-- ───────────── Miskatonic ───────────── -->
+<h3 align="center">🐙 Miskatonic Archive <sub><i>· Архив Мискатоника</i></sub></h3>
+<p align="center">
+  <!-- TODO: адрес сайта -->
+  <a href="https://REPLACE-ME.netlify.app">
+    <img width="88%" alt="Miskatonic Archive live preview" src="https://raw.githubusercontent.com/Mental-Fox/Mental-Fox/previews/miskatonic.webp" />
+  </a>
+</p>
+<p align="center">
+  An offline bestiary of the Cthulhu Mythos, bound as an ancient tome.<br>
+  Touch the book, break the seal and read the naturalist's notes on the Great Old Ones.<br>
+  A d20 text quest is on the way.
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/works-offline-2E8B57?style=flat-square" />
+  <img src="https://img.shields.io/badge/lang-RU_%7C_EN-203A43?style=flat-square" />
+</p>
+<p align="center">
+  <a href="https://REPLACE-ME.netlify.app">
+    <img src="https://img.shields.io/badge/📖_Open_the_tome-2E8B57?style=for-the-badge" />
+  </a>
+  <br>
+  <sub><i>Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.</i></sub>
+</p>
 
 ---
 
@@ -102,7 +126,7 @@ me.say_hi()
 <details>
   <summary align="center">🎲 <b>Click for a random fact</b></summary>
   <br>
-  <p align="center">My graduation project was a three.js site with planets you could fly around. 🪐</p>
+  <p align="center">My 2021 graduation project was a three.js site with planets you could fly around.<br>Five years later it grew into Penumbra, which now reaches the edge of the Universe. 🪐</p>
 </details>
 
 <p align="center">
