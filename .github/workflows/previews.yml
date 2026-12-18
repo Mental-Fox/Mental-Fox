@@ -22,9 +22,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Playwright + Pillow
+      - name: Install ffmpeg, Playwright + Pillow
         run: |
-          pip install playwright pillow
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install playwright pillow imageio-ffmpeg
           python -m playwright install --with-deps chromium
 
       - name: Record the sites
@@ -32,6 +33,7 @@ jobs:
 
       # Отдельная ветка, чтобы не затирать cthulhu.svg в ветке output
       - name: Push to previews branch
+        if: hashFiles('dist/*.webp') != ''
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: previews
