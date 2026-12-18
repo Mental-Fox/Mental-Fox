@@ -1,28 +1,39 @@
-name: Summon Cthulhu
+name: Generate Cthulhu Commit Graph
 
 on:
   schedule:
-    - cron: "0 */12 * * *"   # каждые 12 часов
-  workflow_dispatch:          # кнопка ручного запуска во вкладке Actions
+    # Запускается каждый день в 03:00 UTC
+    - cron: "0 3 * * *"
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: write
 
 jobs:
-  summon:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Draw the ritual
-        run: python3 scripts/cthulhu.py --user "${{ github.repository_owner }}" --out dist/cthulhu.svg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate cthulhu.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Mental-Fox
+          OUTPUT_PATH: dist/cthulhu.svg
+        run: |
+          mkdir -p dist
+          python scripts/generate_cthulhu.py
 
-      - name: Push to output branch
+      - name: Push cthulhu.svg to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
